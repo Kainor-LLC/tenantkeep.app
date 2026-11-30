@@ -20,7 +20,7 @@
 <h2 id="turning-it-on">Turning It On</h2>
 <ol>
   <li><strong>Approve TenantKeep App Protection</strong> on the <a href="/consent/#oncall-appProtection">approval page</a>. It is an app of its own that holds one permission, on Microsoft's app management service, which lets the SDK read and write the signed-in person's own app management record. It gives no access to your directory, and it is separate so that the app you sign in through still holds read permissions only.</li>
-  <li><strong>Create an iOS app protection policy</strong> in Intune. Add TenantKeep On-Call as a custom app by its bundle ID, <code>com.kainor.lapslock</code>, and assign the policy to a group. Each person needs an Intune licence.</li>
+  <li><strong>Create an iOS app protection policy</strong> in Intune. Add TenantKeep On-Call as a custom app by its bundle ID, <code>com.kainor.tenantkeep.oncall</code>, and assign the policy to a group. Each person needs an Intune licence.</li>
   <li><strong>Sign in.</strong> Where the organization approved the app for everyone, On-Call asks Intune by itself at sign-in. Otherwise the person turns it on once in Settings, General, Intune App Protection. The first time a policy arrives, the app closes so it can start again protected.</li>
 </ol>
 
