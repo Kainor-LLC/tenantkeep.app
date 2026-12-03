@@ -1,4 +1,4 @@
-<div class="callout"><p><strong>Which version.</strong> App protection is new in version 2.0, which is in TestFlight. The App Store has version 1.0, named LAPSlock, until 2.0 is released.</p></div>
+<div class="callout"><p><strong>Which version.</strong> App protection is new in version 2.0, a new app that is in TestFlight. Until it is released, the App Store has the app it replaces, LAPSlock 1.0, which has no app protection.</p></div>
 
 <p>Most administrators carry their own phone. An Intune app protection policy reaches TenantKeep On-Call on a phone your organization does not manage: it can require a PIN to open the app, stop what is copied in it from being pasted elsewhere, and remove everything the app holds.</p>
 
@@ -31,7 +31,7 @@
     <tr><td>Opening the app, copying out</td><td>A PIN or biometrics to open it, and limits on copying and sharing out of it, enforced by Microsoft's SDK.</td></tr>
     <tr><td>Notifications</td><td>If the policy keeps organization data out of notifications, every alert says only that there is one. If it stops notifications, the app posts none and unregisters the phone from Instant alerts.</td></tr>
     <tr><td>Apple Watch</td><td>A policy cannot reach the watch, so the phone sends it nothing while one is in force, unless you allow it with a setting.</td></tr>
-    <tr><td>Configuration</td><td>The <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/MANAGED-CONFIG.md">managed settings</a> also arrive through an app configuration policy for managed apps, so they reach a phone that is not enrolled.</td></tr>
+    <tr><td>Configuration</td><td>The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/MANAGED-CONFIG.md">managed settings</a> also arrive through an app configuration policy for managed apps, so they reach a phone that is not enrolled.</td></tr>
     <tr><td>A selective wipe</td><td>The app removes every sign-in, the Instant alerts key, its licence record, notification choices, the shift log, saved searches, its files and its settings.</td></tr>
   </tbody>
 </table>

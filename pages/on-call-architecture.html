@@ -19,7 +19,7 @@
     <tr><td>Intune's app management service<br>under <code>manage.microsoft.com</code></td><td>Only when your organization applies an <a href="/on-call/app-protection/">app protection policy</a></td><td>The SDK's own requests, as the person signed in: enrolling the app, fetching the policy, checking in.</td></tr>
   </tbody>
 </table>
-<p>An installation on the free tier that never turns on Instant Alerts never contacts Kainor. The <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/NETWORK-TRANSPARENCY.md">network transparency document</a> lists each host and shows how to confirm the list with a proxy in about ten minutes.</p>
+<p>An installation on the free tier that never turns on Instant Alerts never contacts Kainor. The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/NETWORK-TRANSPARENCY.md">network transparency document</a> lists each host and shows how to confirm the list with a proxy in about ten minutes.</p>
 
 <h2 id="who-it-runs-as">Who It Runs As</h2>
 <p>You. Every request to Microsoft Graph carries a token issued to the person signed in, so your Conditional Access policies, your role assignments and your audit log apply to each one. The phone app holds no application permission: it has no access of its own, and it can do nothing while nobody is signed in.</p>
@@ -105,32 +105,32 @@
 <table>
   <thead><tr><th>Part</th><th>What it can see</th><th>What it keeps</th></tr></thead>
   <tbody>
-    <tr><td>TenantKeep Watch, the alert service</td><td>Sign-ins of the break-glass accounts you named and no one else's, Conditional Access entries in the audit log, and security incidents. Four read-only permissions. It cannot change anything, and cannot read a password, a recovery key, mail or files.</td><td>Identifiers only, listed in the <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/INSTANT-ALERTS.md">Instant Alerts contract</a>. Never what it reads.</td></tr>
+    <tr><td>TenantKeep Watch, the alert service</td><td>Sign-ins of the break-glass accounts you named and no one else's, Conditional Access entries in the audit log, and security incidents. Three read-only permissions. It cannot change anything, and cannot read a password, a recovery key, mail or files.</td><td>Identifiers only, listed in the <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/INSTANT-ALERTS.md">Instant Alerts contract</a>. Never what it reads.</td></tr>
     <tr><td>The relay</td><td>A push token, whether the alert is urgent, and ciphertext. Not the alert, and not which organization it is for.</td><td>Nothing.</td></tr>
     <tr><td>Apple</td><td>The push token and the ciphertext.</td><td>What Apple keeps for any notification.</td></tr>
     <tr><td>Your phone</td><td>The alert, which names the kind of event and your organization, never a person or a policy.</td><td>The identifiers of alerts seen in the last day, so none is shown twice.</td></tr>
   </tbody>
 </table>
-<p>Each alert is encrypted for one phone and authenticated as the alert service's, so the relay can neither read one nor forge one, and an alert made for one phone fails on any other. Neither service holds a secret that could be copied: the alert service signs in to Microsoft, and identifies itself to the relay, with its Azure managed identity. Your organization approves TenantKeep Watch once and can remove it in Entra ID at any time, which stops all reading at once. The <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/RELAY-API.md">relay contract</a> and the source of both services are published.</p>
+<p>Each alert is encrypted for one phone and authenticated as the alert service's, so the relay can neither read one nor forge one, and an alert made for one phone fails on any other. Neither service holds a secret that could be copied: the alert service signs in to Microsoft, and identifies itself to the relay, with its Azure managed identity. Your organization approves TenantKeep Watch once and can remove it in Entra ID at any time, which stops all reading at once. The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/RELAY-API.md">relay contract</a> and the source of both services are published.</p>
 
 <h2 id="licensing-without-tracking">Licensing Without Tracking</h2>
 <ul>
   <li><strong>Free.</strong> Five credential reveals in each thirty days, counted on the device.</li>
   <li><strong>Pro.</strong> An App Store subscription. Apple handles the purchase, and Kainor has no account system and is never told who subscribes.</li>
-  <li><strong>An organization licence.</strong> A signed statement for your tenant ID, checked on the device against a public key built into the app, and refreshed about monthly with a request that carries the tenant ID and nothing else. The <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/ENTITLEMENT-API.md">licence contract</a> says what that server keeps.</li>
+  <li><strong>An organization licence.</strong> A signed statement for your tenant ID, checked on the device against a public key built into the app, and refreshed about monthly with a request that carries the tenant ID and nothing else. The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/ENTITLEMENT-API.md">licence contract</a> says what that server keeps.</li>
 </ul>
 
 <h2 id="on-apple-watch">On Apple Watch</h2>
 <p>The watch app holds no sign-in and no credential. It shows what the phone tells it, your active roles and the approvals waiting for you, and an approval or an activation started on the watch is sent by the phone, as you. Where your organization asks for the stricter confirmation, the watch hands the decision back to the phone to finish there.</p>
 
 <h2 id="under-your-organizations-management">Under Your Organization's Management</h2>
-<p>An Intune app configuration policy can switch modules off, require extra confirmation for every action, keep the app to your own tenant, require the app lock, and name the break-glass accounts. A policy can only take something away or ask for more care. It cannot turn on a change nobody turned on in the app. The keys are in the <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/MANAGED-CONFIG.md">managed configuration reference</a>.</p>
+<p>An Intune app configuration policy can switch modules off, require extra confirmation for every action, keep the app to your own tenant, require the app lock, and name the break-glass accounts. A policy can only take something away or ask for more care. It cannot turn on a change nobody turned on in the app. The keys are in the <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/MANAGED-CONFIG.md">managed configuration reference</a>.</p>
 
 <h2 id="check-it-yourself">Check It Yourself</h2>
 <ul>
-  <li><strong>The source.</strong> The <a href="https://github.com/Kainor-LLC/LAPSlock">repository</a> is public, including the code that handles credentials, the alert service and the relay.</li>
+  <li><strong>The source.</strong> The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall">repository</a> is public, including the code that handles credentials, the alert service and the relay.</li>
   <li><strong>The network.</strong> Put a proxy on your phone and compare what you see with the table at the top of this page.</li>
   <li><strong>Your audit log.</strong> Reveal a password and find the read in Entra ID, under your own name, exactly as if you had used the admin center.</li>
   <li><strong>The permissions.</strong> Open any of the nine apps under Enterprise applications in Entra ID and read what your organization granted it.</li>
-  <li><strong>The short version for a security review.</strong> The <a href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/SECURITY-ONE-PAGER.md">security one-pager</a>.</li>
+  <li><strong>The short version for a security review.</strong> The <a href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/SECURITY-ONE-PAGER.md">security one-pager</a>.</li>
 </ul>

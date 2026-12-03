@@ -96,7 +96,7 @@ page(os.path.join(root, 'docs', 'consent', 'index.html'), 'TenantKeep · Consent
 # script builds the glossary from the one inside the app. Here each is given this site's shell: its own title block and
 # main content, this site's navigation, footer and stylesheet (the pages' own styles are left behind). Links between them are pointed at their addresses on this site; the
 # legal pages, the blog and the files a program reads stay on kainor.com.
-ONCALL_DOCS = os.path.join(root, '..', 'LAPSlock-repo', 'docs')
+ONCALL_DOCS = os.path.join(root, '..', 'TenantKeep-OnCall', 'docs')
 RELINK = [
     ('href="/how-it-works/', 'href="/on-call/how-it-works/'),
     ('href="/pricing/', 'href="/on-call/pricing/'),
@@ -107,8 +107,8 @@ RELINK = [
     ('href="/app-registrations.json"', 'href="https://kainor.com/app-registrations.json"'),
     ('href="/instant-alerts/', 'href="https://kainor.com/instant-alerts/'),
     ('href="/"', 'href="/on-call/"'),
-    # The app protection notes are a page of this site, so the link works before the repository's main has the file.
-    ('href="https://github.com/Kainor-LLC/LAPSlock/blob/main/docs/APP-PROTECTION.md"', 'href="/on-call/app-protection/"'),
+    # The app protection notes are a page of this site, which says the same for a reader who is not a developer.
+    ('href="https://github.com/Kainor-LLC/TenantKeep-OnCall/blob/main/docs/APP-PROTECTION.md"', 'href="/on-call/app-protection/"'),
 ]
 def oncall_page(source, dest, current, narrow=True):
     text = open(os.path.join(ONCALL_DOCS, source), encoding='utf-8').read()
